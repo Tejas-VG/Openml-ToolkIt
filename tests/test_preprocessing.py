@@ -14,3 +14,16 @@ def test_preprocessor_handles_mixed_data_and_missing_values():
 def test_preprocessor_rejects_non_dataframe():
     with pytest.raises(TypeError):
         build_preprocessor([[1, 2], [3, 4]])
+
+
+def test_preprocessor_preserves_columns_that_are_entirely_missing():
+    data = pd.DataFrame({
+        "empty_number": [float("nan"), float("nan"), float("nan")],
+        "empty_category": [None, None, None],
+    })
+
+    result = build_preprocessor(data).fit_transform(data)
+
+    # One numeric output and one one-hot category should remain available.
+    assert result.shape == (3, 2)
+    assert not pd.isna(result).any()
