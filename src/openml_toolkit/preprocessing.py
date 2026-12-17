@@ -33,14 +33,18 @@ def build_preprocessor(
     transformers = []
 
     if numeric:
-        steps = [("imputer", SimpleImputer(strategy=numeric_strategy))]
+        steps = [("imputer", SimpleImputer(strategy=numeric_strategy, keep_empty_features=True))]
         if scale_numeric:
             steps.append(("scaler", StandardScaler()))
         transformers.append(("numeric", Pipeline(steps), numeric))
 
     if categorical:
         category_steps = [
-            ("imputer", SimpleImputer(strategy=categorical_strategy, fill_value="missing")),
+            ("imputer", SimpleImputer(
+                strategy=categorical_strategy,
+                fill_value="missing",
+                keep_empty_features=True,
+            )),
             ("encoder", OneHotEncoder(handle_unknown="ignore")),
         ]
         transformers.append(("categorical", Pipeline(category_steps), categorical))
