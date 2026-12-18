@@ -9,7 +9,12 @@ description = "Composable helpers for practical tabular machine-learning workflo
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
-authors = [{ name = "Tejas-VG", url = "https://github.com/Tejas-VG" }]
+authors = [{ name = "Tejas-VG" }]
+
+[project.urls]
+Homepage = "https://github.com/Tejas-VG/Openml-ToolkIt"
+Repository = "https://github.com/Tejas-VG/Openml-ToolkIt"
+Issues = "https://github.com/Tejas-VG/Openml-ToolkIt/issues"
 keywords = ["machine-learning", "scikit-learn", "data-science", "preprocessing"]
 classifiers = [
   "Development Status :: 3 - Alpha",
