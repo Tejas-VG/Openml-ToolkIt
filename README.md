@@ -39,7 +39,10 @@ python -m pip install -e ".[dev]"
 pytest
 ruff check .
 ruff format --check .
+python -m build
 ```
+
+The build command verifies that both source and wheel distributions can be created from the project metadata.
 
 ## Project layout
 - `src/openml_toolkit/`: package source
